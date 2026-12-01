@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIYAM & Puding Regal | Camilan & Dessert Favorit Kampus UIN Suska Riau</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Plus Jakarta Sans & Fredoka untuk sentuhan kuliner modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/icons.css">
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#FFFBF7] text-stone-800 font-sans antialiased selection:bg-orange-200 selection:text-orange-900">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-orange-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo & Nama Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-utensils text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-stone-900 block leading-none">
+                            CIYAM <span class="text-orange-600">&</span> <span class="text-sky-600">Regal</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-stone-500 tracking-wide">Dapur Camilan UIN Suska Riau</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-600">
+                    <a href="#menu" class="hover:text-orange-600 transition-colors">Daftar Menu</a>
+                    <a href="#keunggulan" class="hover:text-orange-600 transition-colors">Keunggulan</a>
+                    <a href="#testimoni" class="hover:text-orange-600 transition-colors">Testimoni</a>
+                    <a href="#cara-pesan" class="hover:text-orange-600 transition-colors">Cara Pesan & QRIS</a>
+                </nav>
+
+                <!-- Tombol Keranjang / Pesan Cepat -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#order-summary" class="relative inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-md shadow-orange-600/20 transition-all active:scale-95">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="hidden sm:inline">Pesanan</span>
+                        <span id="nav-badge" class="bg-white text-orange-700 font-bold px-2 py-0.5 rounded-full text-xs">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 bg-gradient-to-b from-orange-50/80 via-[#FFFBF7] to-sky-50/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/80 border border-amber-200 text-amber-900 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+                        Ready Stock Harian • Area FST & Kampus UIN Suska Riau
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold text-stone-900 leading-[1.15]">
+                        Garing di Luar, Lembut di Dalam — <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500">Camilan</span> & <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-500">Dessert</span> Favorit Kampus!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Perpaduan sempurna antara gurih pedasnya <strong>CIYAM (Cireng Ayam Suir)</strong> yang digoreng hangat dan manis dinginnya <strong>Puding Regal</strong> berlumur vla vanilla creamy. Teman setia nugas dan istirahat kuliah!
+                    </p>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-orange-600 hover:bg-orange-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-orange-600/25 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-bowl-food"></i>
+                            <span>Pilih Menu & Hitung Order</span>
+                        </a>
+                        <a href="#" target="_blank" rel="noopener" onclick="return orderDirectWA(event)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Chat Langsung via WA</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Info -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm font-medium text-stone-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-tag text-orange-500"></i>
+                            <span>Mulai Rp3.000-an</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-qrcode text-sky-600"></i>
+                            <span>Bisa Cash & QRIS</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-fire-burner text-amber-600"></i>
+                            <span>Fresh Made Everyday</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Kartu Produk Unggulan (Hero Right) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Dekorasi Latar -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-orange-200 via-amber-100 to-sky-200 rounded-[2rem] blur-xl opacity-70"></div>
+                        
+                        <div class="relative bg-white p-5 sm:p-6 rounded-[2rem] shadow-xl border border-stone-100 space-y-4">
+                            <!-- Card Atas: CIYAM -->
+                            <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-100">
+                                <img src="assets/images/hero-ciyam.jpg"
+                                     alt="CIYAM Cireng Ayam Suir" 
+                                     class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shadow-sm flex-shrink-0">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white text-[10px] font-bold uppercase tracking-wider mb-1">Savory Snack</span>
+                                    <h3 class="font-display font-bold text-stone-900 text-lg leading-tight">CIYAM (Cireng Ayam)</h3>
+                                    <p class="text-xs text-stone-600 mt-0.5">Isian ayam suir melimpah. Varian Original & Pedas.</p>
+                                    <p class="font-bold text-orange-700 text-sm mt-1.5">Rp3.000 – Rp3.500 <span class="text-xs font-normal text-stone-500">/pcs</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Ikon Plus Penghubung -->
+                            <div class="flex justify-center -my-2 relative z-10">
+                                <span class="w-8 h-8 rounded-full bg-stone-900 text-white flex items-center justify-center text-xs font-bold shadow-md">
+                                    <i class="fa-solid fa-plus"></i>
+                                </span>
+                            </div>
+
+                            <!-- Card Bawah: Puding Regal -->
+                            <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50 border border-sky-100">
+                                <img src="assets/images/hero-puding.jpg"
+                                     alt="Puding Regal Cup" 
+                                     class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shadow-sm flex-shrink-0">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wider mb-1">Sweet Dessert</span>
+                                    <h3 class="font-display font-bold text-stone-900 text-lg leading-tight">Puding Regal Cup</h3>
+                                    <p class="text-xs text-stone-600 mt-0.5">Puding lembut dingin + vla vanilla + biskuit Regal.</p>
+                                    <p class="font-bold text-sky-700 text-sm mt-1.5">Rp6.000 <span class="text-xs font-normal text-stone-500">/cup</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENU & KALKULATOR PESANAN INTERAKTIF ================= -->
+    <section id="menu" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Menu & Pemesanan Interaktif</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Pilih Camilan & Dessert Favoritmu</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-3">
+                    Klik tombol <strong>(+)</strong> atau <strong>(-)</strong> pada menu di bawah ini untuk menghitung total pesananmu secara otomatis dan kirim langsung ke WhatsApp kami.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Menu -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="menu-container">
+                <!-- Menu 1: CIYAM Original -->
+                <div class="bg-[#FFFBF7] rounded-3xl border border-orange-100 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden mb-4 aspect-[4/3] bg-orange-100">
+                            <img src="assets/images/produk-ciyam-original.jpg" alt="CIYAM Original" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Gurih Klasik</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-stone-900">CIYAM Original</h3>
+                        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                            Cireng renyah dengan isian ayam suir berbumbu rempah gurih yang nikmat di setiap gigitan.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-orange-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-stone-400 block">Harga</span>
+                            <span class="font-bold text-lg text-orange-700">Rp3.000</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-orange-200 rounded-full p-1 shadow-sm">
+                            <button onclick="updateQty('ciyam_ori', -1)" class="w-8 h-8 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold flex items-center justify-center transition-colors" aria-label="Kurangi CIYAM Original">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span id="qty-ciyam_ori" class="w-6 text-center font-bold text-sm text-stone-800">0</span>
+                            <button onclick="updateQty('ciyam_ori', 1)" class="w-8 h-8 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold flex items-center justify-center transition-colors" aria-label="Tambah CIYAM Original">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu 2: CIYAM Pedas -->
+                <div class="bg-[#FFFBF7] rounded-3xl border border-red-100 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden mb-4 aspect-[4/3] bg-red-100">
+                            <img src="assets/images/produk-ciyam-pedas.jpg" alt="CIYAM Pedas" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Best Seller 🔥</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-stone-900">CIYAM Pedas</h3>
+                        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                            Cireng krispi berisi suwiran daging ayam bumbu cabai pedas gurih yang bikin ketagihan!
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-red-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-stone-400 block">Harga</span>
+                            <span class="font-bold text-lg text-red-600">Rp3.500</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-red-200 rounded-full p-1 shadow-sm">
+                            <button onclick="updateQty('ciyam_pedas', -1)" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-600 font-bold flex items-center justify-center transition-colors" aria-label="Kurangi CIYAM Pedas">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span id="qty-ciyam_pedas" class="w-6 text-center font-bold text-sm text-stone-800">0</span>
+                            <button onclick="updateQty('ciyam_pedas', 1)" class="w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center transition-colors" aria-label="Tambah CIYAM Pedas">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu 3: Puding Regal Cup -->
+                <div class="bg-[#F4FAFF] rounded-3xl border border-sky-100 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden mb-4 aspect-[4/3] bg-sky-100">
+                            <img src="assets/images/produk-puding-regal.jpg" alt="Puding Regal Cup" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Sajian Dingin ❄️</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-stone-900">Puding Regal Cup</h3>
+                        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                            Puding lembut dingin berlapis vla vanilla creamy dengan topping biskuit Marie Regal renyah.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-sky-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-stone-400 block">Harga</span>
+                            <span class="font-bold text-lg text-sky-700">Rp6.000</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-sky-200 rounded-full p-1 shadow-sm">
+                            <button onclick="updateQty('puding_regal', -1)" class="w-8 h-8 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold flex items-center justify-center transition-colors" aria-label="Kurangi Puding Regal">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span id="qty-puding_regal" class="w-6 text-center font-bold text-sm text-stone-800">0</span>
+                            <button onclick="updateQty('puding_regal', 1)" class="w-8 h-8 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold flex items-center justify-center transition-colors" aria-label="Tambah Puding Regal">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu 4: Paket Hemat Kampus -->
+                <div class="bg-gradient-to-b from-amber-50 to-orange-50/70 rounded-3xl border-2 border-amber-300 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow relative">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden mb-4 aspect-[4/3] bg-amber-200">
+                            <img src="assets/images/produk-paket-hemat.jpg" alt="Paket Hemat Kampus" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-amber-500 text-stone-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">Paket Bundling ⭐</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-stone-900">Paket Hemat Kampus</h3>
+                        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                            Dapat <strong>2 CIYAM</strong> (bebas pilih Original/Pedas) + <strong>1 Puding Regal Cup</strong>. Lengkap gurih & manisnya!
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-4 border-t border-amber-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-stone-500 line-through block">Rp13.000</span>
+                            <span class="font-bold text-lg text-amber-800">Rp12.000</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-amber-300 rounded-full p-1 shadow-sm">
+                            <button onclick="updateQty('paket_hemat', -1)" class="w-8 h-8 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold flex items-center justify-center transition-colors" aria-label="Kurangi Paket Hemat">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span id="qty-paket_hemat" class="w-6 text-center font-bold text-sm text-stone-800">0</span>
+                            <button onclick="updateQty('paket_hemat', 1)" class="w-8 h-8 rounded-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold flex items-center justify-center transition-colors" aria-label="Tambah Paket Hemat">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOX RINGKASAN PESANAN & CHECKOUT WA -->
+            <div id="order-summary" class="mt-12 bg-stone-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-receipt"></i>
+                            <span>Ringkasan Pesanan Kamu</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold">Siap Dipesan Sekarang!</h3>
+                        
+                        <!-- Daftar Item Terpilih -->
+                        <div id="cart-items-list" class="text-sm text-stone-300 bg-stone-800/80 rounded-2xl p-4 border border-stone-700 min-h-[72px] flex items-center">
+                            <span class="text-stone-400 italic">Belum ada menu yang dipilih. Silakan klik tombol (+) pada menu di atas.</span>
+                        </div>
+
+                        <!-- Input Nama & Catatan Singkat -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <input type="text" id="buyer-name" placeholder="Nama Kamu (Contoh: Budi - SI)" class="w-full px-4 py-2.5 rounded-xl bg-stone-800 border border-stone-700 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-orange-500">
+                            <input type="text" id="buyer-note" placeholder="Catatan / Lokasi COD Kampus..." class="w-full px-4 py-2.5 rounded-xl bg-stone-800 border border-stone-700 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-orange-500">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-stone-800 rounded-2xl p-5 border border-stone-700 space-y-4">
+                        <div class="flex justify-between items-center text-sm text-stone-300">
+                            <span>Total Item</span>
+                            <span id="summary-total-items" class="font-bold text-white">0 pcs/cup</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-stone-700 pt-3">
+                            <span class="text-base font-medium text-stone-200">Total Pembayaran</span>
+                            <span id="summary-total-price" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">Rp0</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                            <button onclick="resetCart()" class="px-4 py-3 rounded-xl bg-stone-700 hover:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors">
+                                Reset
+                            </button>
+                            <a href="#" target="_blank" rel="noopener" onclick="return checkoutWhatsApp(event)" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-stone-950 font-bold text-sm px-5 py-3 rounded-xl shadow-lg transition-all active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Kirim Pesanan ke WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KEUNGGULAN PRODUK (VALUE PROPOSITIONS) ================= -->
+    <section id="keunggulan" class="py-16 sm:py-20 bg-[#FFFBF7] border-y border-orange-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Kenapa Memilih Kami?</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Keunggulan CIYAM & Puding Regal</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Keunggulan 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Fresh & Higienis</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Diproduksi setiap hari dengan bahan pilihan. CIYAM digoreng hangat bertahap, Puding Regal dijaga tetap dingin dalam cup tertutup.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Ramah Kantong</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Harga disesuaikan khusus untuk mahasiswa UIN Suska Riau mulai Rp3.000-an tanpa mengurangi kualitas rasa dan porsi isian.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Praktis Siap Santap</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Kemasan rapi dan dilengkapi sendok untuk puding, sangat praktis dinikmati di sela jadwal kuliah atau saat diskusi kelompok.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 4 -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-stone-900 mb-2">Bayar Cash & QRIS</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Tidak bawa uang tunai? Tenang! Kami menerima pembayaran digital melalui scan QRIS maupun uang tunai langsung.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONI PELANGGAN ================= -->
+    <section id="testimoni" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Kata Teman Kampus</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Testimoni Pelanggan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testi 1 -->
+                <div class="bg-[#FFFBF7] p-6 rounded-3xl border border-orange-100 space-y-4">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-stone-700 italic leading-relaxed">
+                        "CIYAM pedasnya beneran nampol dan isian ayam suirnya gak pelit! Kulit cirengnya renyah di luar tapi gak keras. Cocok banget buat ganjal lapar sebelum masuk kelas."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-orange-200 text-orange-800 font-bold flex items-center justify-center text-sm">ZM</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-900">Zalfa Zaira Maysilla</h4>
+                            <p class="text-xs text-stone-500">Mahasiswa Sistem Informasi, UIN Suska</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 2 -->
+                <div class="bg-[#F4FAFF] p-6 rounded-3xl border border-sky-100 space-y-4">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-stone-700 italic leading-relaxed">
+                        "Puding Regalnya juara sih buat harga 6 ribuan! Vla-nya creamy, manisnya pas gak bikin enek, dimakan pas siang-siang di kampus segar banget."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-sky-200 text-sky-800 font-bold flex items-center justify-center text-sm">NA</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-900">Nurul Aini</h4>
+                            <p class="text-xs text-stone-500">Mahasiswi Teknik Informatika, UIN Suska</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 3 -->
+                <div class="bg-[#FFFBF7] p-6 rounded-3xl border border-amber-100 space-y-4">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-stone-700 italic leading-relaxed">
+                        "Sering beli Paket Hemat Kampus 12 ribu udah dapat 2 cireng sama 1 puding regal. Praktis banget bayarnya juga bisa pakai QRIS."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-amber-200 text-amber-800 font-bold flex items-center justify-center text-sm">AP</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-900">Amelya Putri</h4>
+                            <p class="text-xs text-stone-500">Mahasiswa FST UIN Suska Riau</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== RATING & ULASAN PEMBELI ===== -->
+            <div id="rating-section" class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Form Ulasan -->
+                <div class="lg:col-span-5 bg-stone-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-pen-to-square"></i> Tulis Ulasanmu
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mt-1">Beri Rating CIYAM &amp; Regal</h3>
+                    <p class="text-xs text-stone-400 mt-1">Sudah mencoba? Ceritakan pengalamanmu supaya pembeli lain makin yakin.</p>
+
+                    <div class="mt-5 space-y-4">
+                        <div>
+                            <label class="text-xs font-semibold text-stone-300 block mb-1.5">Rating kamu</label>
+                            <div id="star-input" class="flex items-center gap-1.5" role="radiogroup" aria-label="Pilih rating bintang">
+                                <button type="button" data-star="1" class="star-btn text-2xl text-stone-600 hover:scale-110 transition" aria-label="1 bintang"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-star="2" class="star-btn text-2xl text-stone-600 hover:scale-110 transition" aria-label="2 bintang"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-star="3" class="star-btn text-2xl text-stone-600 hover:scale-110 transition" aria-label="3 bintang"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-star="4" class="star-btn text-2xl text-stone-600 hover:scale-110 transition" aria-label="4 bintang"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-star="5" class="star-btn text-2xl text-stone-600 hover:scale-110 transition" aria-label="5 bintang"><i class="fa-solid fa-star"></i></button>
+                                <span id="star-label" class="ml-2 text-xs text-stone-400">Pilih bintang</span>
+                            </div>
+                        </div>
+                        <input id="review-name" type="text" maxlength="40" placeholder="Nama kamu"
+                               class="w-full bg-stone-800 border border-stone-700 rounded-2xl px-4 py-3 text-sm placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <select id="review-menu" class="w-full bg-stone-800 border border-stone-700 rounded-2xl px-4 py-3 text-sm text-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <option value="">Menu yang dibeli (opsional)</option>
+                            <option>CIYAM Original</option>
+                            <option>CIYAM Pedas</option>
+                            <option>Puding Regal Cup</option>
+                            <option>Paket Hemat Kampus</option>
+                        </select>
+                        <div>
+                            <textarea id="review-text" rows="4" maxlength="300" placeholder="Tulis ulasanmu di sini..."
+                                      class="w-full bg-stone-800 border border-stone-700 rounded-2xl px-4 py-3 text-sm placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none"></textarea>
+                            <div class="text-right text-[11px] text-stone-500 mt-1"><span id="review-count">0</span>/300</div>
+                        </div>
+                        <button type="button" onclick="submitReview()" class="w-full inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-stone-950 font-bold text-sm px-5 py-3.5 rounded-2xl transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i> Kirim Ulasan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ringkasan & Daftar Ulasan Baru -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center gap-5 bg-[#FFFBF7] border border-orange-100 rounded-3xl p-5">
+                        <div class="text-center flex-shrink-0">
+                            <div id="avg-rating" class="font-display text-4xl font-bold text-stone-900">-</div>
+                            <div class="text-[11px] text-stone-500">dari 5</div>
+                        </div>
+                        <div>
+                            <div id="avg-stars" class="flex text-lg gap-0.5"></div>
+                            <p id="avg-count" class="text-xs text-stone-500 mt-1">Belum ada rating dari pembeli. Jadilah yang pertama!</p>
+                        </div>
+                    </div>
+                    <div id="review-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CARA PEMESANAN & PEMBAYARAN (QRIS) ================= -->
+    <section id="cara-pesan" class="py-16 sm:py-20 bg-gradient-to-b from-sky-50/50 to-orange-50/60 border-t border-stone-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Langkah Pemesanan -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Informasi Pemesanan</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">Cara Mudah Order Produk Kami</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                            <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center flex-shrink-0 text-sm">1</span>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm sm:text-base">Pilih Menu di Website atau Temui Stand Kami</h4>
+                                <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Tentukan jumlah CIYAM & Puding Regal melalui kalkulator menu di atas, atau beli langsung saat kami berjualan di area FST UIN Suska Riau.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                            <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center flex-shrink-0 text-sm">2</span>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm sm:text-base">Konfirmasi Pesanan via WhatsApp</h4>
+                                <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Klik tombol kirim ke WhatsApp untuk memastikan ketersediaan stok harian dan titik temu (COD) di lingkungan kampus.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                            <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center flex-shrink-0 text-sm">3</span>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm sm:text-base">Pembayaran Fleksibel (Cash / QRIS)</h4>
+                                <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Lakukan pembayaran secara tunai saat pesanan diterima atau scan kode QRIS resmi kelompok kami.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lokasi Produksi & Stand -->
+                    <div id="lokasi" class="bg-white p-5 rounded-2xl shadow-sm border border-orange-100">
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-stone-900 text-sm sm:text-base">Lokasi Produksi &amp; Stand CIYAM</h4>
+                                <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                                    Fakultas Sains dan Teknologi (FST), UIN Sultan Syarif Kasim Riau<br>
+                                    Jl. H.R. Soebrantas No. 155 Km 15, Simpang Baru, Panam, Pekanbaru 28293
+                                </p>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Fakultas+Sains+dan+Teknologi+UIN+Sultan+Syarif+Kasim+Riau+Pekanbaru" target="_blank" rel="noopener"
+                                   class="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold transition-colors">
+                                    <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Media Sosial -->
+                    <div class="pt-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Ikuti Promo Harian Kami di Media Sosial:</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#" target="_blank" rel="noopener" onclick="return orderDirectWA(event)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="#cara-pesan" onclick="showToast('Akun Instagram: @ciyam.pudingregal_uin')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs font-semibold hover:opacity-90 transition-opacity">
+                                <i class="fa-brands fa-instagram"></i> @ciyam.pudingregal_uin
+                            </a>
+                            <a href="#cara-pesan" onclick="showToast('Akun TikTok: @ciyamregal.kampus')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition-colors">
+                                <i class="fa-brands fa-tiktok"></i> @ciyamregal.kampus
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Preview Pembayaran QRIS -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-stone-200 text-center max-w-sm mx-auto">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-qrcode"></i> Pembayaran Non-Tunai
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-stone-900">Scan QRIS Resmi</h3>
+                        <p class="text-xs text-stone-500 mt-1 mb-4">Mendukung GoPay, OVO, DANA, ShopeePay & Mobile Banking</p>
+                        
+                        <!-- Placeholder QRIS yang rapi -->
+                        <div class="bg-white p-2 rounded-2xl border border-stone-200 shadow-sm inline-block">
+                            <img src="assets/images/qris.png" alt="Kode QRIS Pembayaran - Nazwa Cashless (NMID ID1026596122212)" class="w-full max-w-[280px] h-auto mx-auto rounded-xl">
+                        </div>
+                        <p class="text-[11px] text-stone-400 mt-3">Merchant: Nazwa Cashless • NMID: ID1026596122212</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-stone-950 text-stone-400 py-10 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 border-b border-stone-800 pb-8">
+                <div class="text-center md:text-left">
+                    <span class="font-display font-bold text-lg text-white">CIYAM & Puding Regal</span>
+                    <p class="text-xs text-stone-400 mt-1">Tugas Mata Kuliah IT Entrepreneurship • Program Studi Sistem Informasi</p>
+                    <p class="text-xs text-stone-500">Fakultas Sains dan Teknologi – UIN Sultan Syarif Kasim Riau (2026)</p>
+                    <p class="text-xs text-stone-500 mt-2"><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>Produksi &amp; Stand: FST UIN Suska Riau, Jl. H.R. Soebrantas No. 155 Km 15, Panam, Pekanbaru 28293</p>
+                </div>
+                <div class="text-center md:text-right text-xs text-stone-400 space-y-1">
+                    <p class="font-semibold text-stone-300">Tim Pengembang Bisnis:</p>
+                    <p>Arisya Hikma • Indah Aulia Karin • Nazwa Pasya • Nur Luthfiah • Revy Indah Agustin</p>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-stone-500">
+                &copy; 2026 CIYAM & Puding Regal UIN Suska Riau. Dibuat untuk keperluan akademik IT Entrepreneurship.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-white text-xs sm:text-sm font-medium px-5 py-3.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3">
+        <i class="fa-solid fa-circle-info text-amber-400"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script src="js/main.js"></script>
+</body>
+</html>
